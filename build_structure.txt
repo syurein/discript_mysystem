@@ -1,0 +1,8 @@
+BUILD/
+├── UnityCrashHandler64.exe
+├── UnityPlayer.dll
+├── ダークネスアクアマリン.exe
+├── D3D12/
+├── MonoBleedingEdge/
+├── ダークネスアクアマリン_BurstDebugInformation_DoNotShip/
+└── ダークネスアクアマリン_Data/

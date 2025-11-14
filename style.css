@@ -1,0 +1,26 @@
+.container {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.col {
+    flex: 1;
+}
+
+.col img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 5px;
+}
+
+/* 画像の最大高さを制限 */
+.img-constrained {
+    max-height: 400px;
+    width: auto;
+    display: block;
+    margin: auto;
+}
