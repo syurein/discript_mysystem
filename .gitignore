@@ -1,5 +1,8 @@
 *.pdf
-*.jpg
+
 BUILD/
-*.png
+
 *.exe
+*.docx
+*.log
+*.tmp

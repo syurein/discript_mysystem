@@ -1,0 +1,62 @@
+<svg width="550" height="420" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .title { font: bold 16px sans-serif; text-anchor: middle; }
+    .legend-text { font: 12px sans-serif; }
+    .line { fill: none; stroke-width: 2.5; }
+    .true-line { stroke: #2ecc71; stroke-dasharray: 5,5; } /* Green */
+    .gyro-line { stroke: #3498db; opacity: 0.7; } /* Blue */
+    .accel-line { stroke: #f1c40f; opacity: 0.7; } /* Yellow */
+    .mag-line { stroke: #9b59b6; opacity: 0.7; } /* Purple */
+    .fusion-line { stroke: #e74c3c; stroke-width: 3.5; } /* Red */
+    .axis-label { font: 14px sans-serif; text-anchor: middle; }
+  </style>
+
+  <rect width="100%" height="100%" fill="white"/>
+  <text x="275" y="30" class="title">9軸センサーフュージョンのイメージ</text>
+
+  <!-- Axes -->
+  <line x1="50" y1="280" x2="530" y2="280" stroke="black"/> <!-- X-axis -->
+  <line x1="50" y1="60" x2="50" y2="280" stroke="black"/>  <!-- Y-axis -->
+  <text x="500" y="300" class="axis-label">時間</text>
+  <text x="20" y="60" class="axis-label" writing-mode="vertical-rl">向き</text>
+
+  <!-- Paths -->
+  <g transform="translate(50, 0)">
+    <!-- 真の向き -->
+    <path d="M 0 170 H 480" class="line true-line"/>
+
+    <!-- ジャイロ (ドリフト) -->
+    <path d="M 0 170 C 100 165, 300 150, 480 120" class="line gyro-line"/>
+
+    <!-- 加速度 (振動) -->
+    <path d="M 0 170 q 15 -15, 30 0 t 30 0 q 15 10, 30 0 t 30 0 q 15 -10, 30 0 t 30 0 q 15 15, 30 0 t 30 0 q 15 -5, 30 0 t 30 0 q 15 10, 30 0 t 30 0 q 15 -10, 30 0 t 30 0 q 15 5, 30 0 t 30 0" class="line accel-line"/>
+
+    <!-- 地磁気 (外乱) -->
+    <path d="M 0 170 C 80 175, 120 210, 200 180 S 280 150, 350 160 S 430 175, 480 175" class="line mag-line"/>
+
+    <!-- センサーフュージョン -->
+    <path d="M 0 170 C 100 168, 300 172, 480 170" class="line fusion-line"/>
+  </g>
+
+  <!-- Legend -->
+  <g transform="translate(20, 310)">
+    <rect x="0" y="0" width="10" height="10" fill="#3498db" opacity="0.7"/>
+    <text x="15" y="9" class="legend-text">ジャイロ (短期的に正確だが、だんだんズレる)</text>
+  </g>
+  <g transform="translate(20, 330)">
+    <rect x="0" y="0" width="10" height="10" fill="#f1c40f" opacity="0.7"/>
+    <text x="15" y="9" class="legend-text">加速度 (揺れや衝撃に弱いが、重力方向はわかる)</text>
+  </g>
+  <g transform="translate(20, 350)">
+    <rect x="0" y="0" width="10" height="10" fill="#9b59b6" opacity="0.7"/>
+    <text x="15" y="9" class="legend-text">地磁気 (方位はわかるが、磁気の影響を受ける)</text>
+  </g>
+  <g transform="translate(20, 370)">
+    <rect x="0" y="0" width="10" height="10" fill="#e74c3c"/>
+    <text x="15" y="9" class="legend-text">9軸フュージョン (互いに補正し安定)</text>
+  </g>
+  <g transform="translate(20, 390)">
+    <line x1="0" y1="5" x2="10" y2="5" class="line true-line"/>
+    <text x="15" y="9" class="legend-text">真の向き</text>
+  </g>
+</svg>

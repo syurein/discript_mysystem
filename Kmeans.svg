@@ -1,0 +1,28 @@
+<svg width="400" height="400" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+    
+    <rect width="400" height="400" fill="#ffffff" />
+
+    <g transform="translate(50, 50)">
+    
+        <path d="M 120,0 L 120,120 L 240,160" stroke="#333" stroke-width="2" fill="none"/>
+        <path d="M 120,120 L 0,180" stroke="#333" stroke-width="2" fill="none"/>
+
+        <circle cx="70" cy="70" r="50" fill="#9d8bf2" opacity="0.8"/>
+        <text x="70" y="40" text-anchor="middle" font-size="14" font-weight="bold">上移動グループ</text>
+        <circle cx="60" cy="70" r="3" fill="#333"/><circle cx="80" cy="60" r="3" fill="#333"/>
+        <circle cx="70" cy="90" r="3" fill="#333"/><circle cx="50" cy="80" r="3" fill="#333"/>
+
+        <circle cx="190" cy="70" r="50" fill="#bbf28b" opacity="0.8"/>
+        <text x="190" y="40" text-anchor="middle" font-size="14" font-weight="bold">右移動グループ</text>
+        <circle cx="180" cy="60" r="3" fill="#333"/><circle cx="200" cy="80" r="3" fill="#333"/>
+        <circle cx="190" cy="90" r="3" fill="#333"/><circle cx="170" cy="75" r="3" fill="#333"/>
+
+        <circle cx="100" cy="210" r="50" fill="#f2e08b" opacity="0.8"/>
+        <text x="100" y="250" text-anchor="middle" font-size="14" font-weight="bold">左グループ</text>
+        <circle cx="90" cy="200" r="3" fill="#333"/><circle cx="110" cy="210" r="3" fill="#333"/>
+        <circle cx="100" cy="225" r="3" fill="#333"/>
+    </g>
+    
+    <text x="200" y="380" text-anchor="middle" font-size="32" font-weight="bold" fill="#333">加速度センサとK-means法</text>
+
+</svg>

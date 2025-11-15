@@ -1,0 +1,39 @@
+<svg width="400" height="300" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .axis-label { font: 14px sans-serif; }
+    .title { font: 16px sans-serif; font-weight: bold; text-anchor: middle; }
+    .line { fill: none; stroke-width: 2px; }
+    .axis-desc { font: 12px sans-serif; }
+    .legend-text { font: 12px sans-serif; }
+  </style>
+
+  <rect width="100%" height="100%" fill="white"/>
+
+  <!-- Title -->
+  <text x="200" y="25" class="title">センサー性能比較：ドリフト誤差</text>
+
+  <!-- Axes -->
+  <line x1="50" y1="250" x2="370" y2="250" stroke="black"/> <!-- X-axis -->
+  <line x1="50" y1="50" x2="50" y2="250" stroke="black"/>  <!-- Y-axis -->
+
+  <!-- Y-axis labels -->
+  <text x="40" y="55" class="axis-label" text-anchor="end">正確な向き</text>
+  <text x="40" y="245" class="axis-label" text-anchor="end">ずれた向き</text>
+
+  <!-- X-axis labels -->
+  <text x="50" y="270" class="axis-label" text-anchor="middle">0</text>
+  <text x="350" y="270" class="axis-label" text-anchor="middle">時間</text>
+
+  <!-- True Direction Line -->
+  <line x1="50" y1="70" x2="370" y2="70" stroke="green" stroke-dasharray="4,4"/>
+  <text x="310" y="65" class="legend-text" fill="green">真の向き</text>
+
+  <!-- 6-axis sensor (drift) -->
+  <path d="M 50,70 C 150,80 250,110 350,150" class="line" stroke="#4169e1"/> <!-- RoyalBlue -->
+  <text x="300" y="165" class="legend-text" fill="#4169e1">6軸センサー (加速度+ジャイロ)</text>
+
+  <!-- 9-axis sensor (corrected) -->
+  <path d="M 50,70 C 150,65 250,75 350,72" class="line" stroke="#e67e22"/> <!-- Carrot -->
+  <text x="280" y="95" class="legend-text" fill="#e67e22">9軸センサー (+地磁気)</text>
+
+</svg>

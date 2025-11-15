@@ -1,0 +1,35 @@
+<svg width="400" height="300" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .axis-label { font: 14px sans-serif; }
+    .title { font: 16px sans-serif; font-weight: bold; text-anchor: middle; }
+    .line { fill: none; stroke-width: 2px; }
+    .error-line { stroke: #ff6347; } /* Tomato */
+    .grid-line { stroke: #e0e0e0; stroke-dasharray: 2,2; }
+  </style>
+
+  <rect width="100%" height="100%" fill="white"/>
+
+  <!-- Title -->
+  <text x="200" y="25" class="title">二足歩行における誤差の累積</text>
+
+  <!-- Axes -->
+  <line x1="50" y1="250" x2="370" y2="250" stroke="black"/>
+  <line x1="50" y1="50" x2="50" y2="250" stroke="black"/>
+
+  <!-- Y-axis labels and grid -->
+  <text x="40" y="55" class="axis-label" text-anchor="end">大</text>
+  <text x="40" y="150" class="axis-label" text-anchor="end">誤差</text>
+  <text x="40" y="245" class="axis-label" text-anchor="end">小</text>
+  <line x1="50" y1="50" x2="370" y2="50" class="grid-line" />
+  <line x1="50" y1="150" x2="370" y2="150" class="grid-line" />
+
+
+  <!-- X-axis labels -->
+  <text x="50" y="270" class="axis-label" text-anchor="middle">0</text>
+  <text x="350" y="270" class="axis-label" text-anchor="middle">歩数</text>
+
+  <!-- Error accumulation path -->
+  <path d="M 50,250 Q 150,200 250,150 T 350,50" class="line error-line"/>
+
+  <text x="300" y="80" font-size="12" fill="#ff6347">累積誤差</text>
+</svg>

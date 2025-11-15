@@ -1,0 +1,52 @@
+<svg width="550" height="350" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .title { font: bold 16px sans-serif; text-anchor: middle; }
+    .label { font: 14px sans-serif; text-anchor: middle; }
+    .small-label { font: 12px sans-serif; text-anchor: middle; }
+    .arrow { fill: #333; }
+    .true-line { stroke: #2ecc71; stroke-width: 2; fill: none; } /* Green */
+    .noisy-line { stroke: #3498db; stroke-width: 1.5; fill: none; opacity: 0.8; } /* Blue */
+    .integral-line1 { stroke: #f1c40f; stroke-width: 2.5; fill: none; } /* Yellow */
+    .integral-line2 { stroke: #e74c3c; stroke-width: 3; fill: none; } /* Red */
+    .error-area { fill: #e74c3c; opacity: 0.2; }
+  </style>
+
+  <rect width="100%" height="100%" fill="white"/>
+  <text x="275" y="30" class="title">加速度の二回積分による誤差蓄積イメージ</text>
+
+  <!-- Stages -->
+  <text x="110" y="70" class="label">1. 加速度データ</text>
+  <text x="275" y="70" class="label">2. 速度 (一回積分)</text>
+  <text x="440" y="70" class="label">3. 位置 (二回積分)</text>
+  <path d="M180 70 L 210 70" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <path d="M345 70 L 375 70" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" class="arrow" />
+    </marker>
+  </defs>
+
+  <!-- Graph Areas -->
+  <g transform="translate(40, 90)">
+    <text x="0" y="15" class="small-label" text-anchor="start">真の値</text>
+    <text x="0" y="105" class="small-label" text-anchor="start">ノイズ</text>
+    <line x1="20" y1="60" x2="150" y2="60" class="true-line"/>
+    <path d="M 20 60 q 15 -10, 30 5 t 30 -8 t 30 10 t 30 -5" class="noisy-line"/>
+    <text x="85" y="200" class="small-label" fill="#3498db">元のデータ (微小なノイズ)</text>
+  </g>
+
+  <g transform="translate(205, 90)">
+    <line x1="20" y1="60" x2="150" y2="60" class="true-line"/>
+    <path d="M 20 60 C 60 40, 100 70, 150 90" class="integral-line1"/>
+    <text x="85" y="200" class="small-label" fill="#f1c40f">速度のズレ (誤差が少し増加)</text>
+  </g>
+
+  <g transform="translate(370, 90)">
+    <path d="M 20 60 C 60 20, 100 100, 150 180" class="integral-line2"/>
+    <path d="M 20 60 C 60 20, 100 100, 150 180 L 150 60 L 20 60 Z" class="error-area"/>
+    <line x1="20" y1="60" x2="150" y2="60" class="true-line"/>
+    <text x="85" y="200" class="small-label" fill="#e74c3c">位置のズレ (誤差が大幅に増幅)</text>
+    <text x="100" y="120" class="small-label" fill="#c0392b">累積誤差</text>
+  </g>
+</svg>
